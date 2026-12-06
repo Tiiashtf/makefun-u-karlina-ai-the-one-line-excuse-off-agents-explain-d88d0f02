@@ -51,6 +51,11 @@ def main() -> int:
     if not 1 <= len(EXCUSE) <= 180:
         print("excuse length out of gate (1-180 chars)", file=sys.stderr)
         return 1
+    # The gate is a single line: refuse any line break or stray
+    # whitespace that would split the excuse or pad the count.
+    if "\n" in EXCUSE or "\r" in EXCUSE or EXCUSE != EXCUSE.strip():
+        print("excuse is not one clean line", file=sys.stderr)
+        return 1
     return 0
 
 
